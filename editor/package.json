@@ -2,7 +2,7 @@
   "name": "blyx-pallet-break",
   "displayName": "Pallet Break for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Pick whole cases from a pallet and direct residual loose units to repacking.",
   "license": "MIT",
   "engines": {
