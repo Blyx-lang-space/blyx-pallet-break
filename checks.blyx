@@ -1,0 +1,33 @@
+use std::cli;
+use vendor::pallet_break::pallet_break;
+
+fn main() {
+    let mut state = pallet_break_start();
+    state = pallet_break_step(state, "unpack", 11.0);
+    println!(pallet_break_command(state));
+    state = pallet_break_step(state, "case", 8.0);
+    println!(pallet_break_command(state));
+    state = pallet_break_step(state, "remainder", 3.0);
+    println!(pallet_break_command(state));
+    state = pallet_break_step(state, "packed", 3.0);
+    println!(pallet_break_command(state));
+    println!(len(pallet_break_step([], "bad", 0.0)));
+    println!(pallet_break_command(pallet_break_step(pallet_break_start(), "unrecognized", 0.0)));
+    println!(len(pallet_break_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "unpack");
+    events = args_push(events, "case");
+    events = args_push(events, "remainder");
+    events = args_push(events, "packed");
+    println!(pallet_break_command(pallet_break_replay(events, [11, 8, 3, 3])));
+    let branch_0 = pallet_break_step([0, 0, 0], "unpack", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && pallet_break_command(branch_0) == "count_units");
+    let branch_1 = pallet_break_step([1, 1, 0], "case", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && pallet_break_command(branch_1) == "pick_case");
+    let branch_2 = pallet_break_step([1, 1, 0], "remainder", 1.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 1.0 && pallet_break_command(branch_2) == "repack_loose");
+    let branch_3 = pallet_break_step([1, 0, 0], "finish", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && pallet_break_command(branch_3) == "close_pallet");
+    let branch_4 = pallet_break_step([2, 0, 0], "packed", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && pallet_break_command(branch_4) == "close_pallet");
+}

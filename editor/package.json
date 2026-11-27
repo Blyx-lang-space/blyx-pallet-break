@@ -1,0 +1,28 @@
+{
+  "name": "blyx-pallet-break",
+  "displayName": "Pallet Break for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Pick whole cases from a pallet and direct residual loose units to repacking.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/pallet_break.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-pallet-break.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

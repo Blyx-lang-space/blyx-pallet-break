@@ -1,0 +1,27 @@
+{
+  "pallet_break_start": {
+    "prefix": "pallet_break_start",
+    "body": "pallet_break_start()",
+    "description": "Pallet Break \u00b7 Pick whole cases from a pallet and direct residual loose units to repacking."
+  },
+  "pallet_break_step": {
+    "prefix": "pallet_break_step",
+    "body": "pallet_break_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Pallet Break \u00b7 Pick whole cases from a pallet and direct residual loose units to repacking."
+  },
+  "pallet_break_command": {
+    "prefix": "pallet_break_command",
+    "body": "pallet_break_command(${1:snapshot})",
+    "description": "Pallet Break \u00b7 Pick whole cases from a pallet and direct residual loose units to repacking."
+  },
+  "pallet_break_replay": {
+    "prefix": "pallet_break_replay",
+    "body": "pallet_break_replay(${1:events}, ${2:values})",
+    "description": "Pallet Break \u00b7 Pick whole cases from a pallet and direct residual loose units to repacking."
+  },
+  "Import pallet_break": {
+    "prefix": "use_pallet_break",
+    "body": "use vendor::pallet_break::pallet_break;",
+    "description": "Import the installed Pallet Break module"
+  }
+}

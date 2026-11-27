@@ -1,0 +1,62 @@
+// Pick whole cases from a pallet and direct residual loose units to repacking.
+use std::cli;
+
+pub fn pallet_break_start() -> vector { [0, 0, 0] }
+
+pub fn pallet_break_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 4.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 5.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "unpack" && value>0.0 {
+            return [1, value, 1]; // count_units
+        }
+    }
+    // picking
+    if phase == 1.0 {
+        if event == "case" && value>0.0 && value<=saved {
+            return [1, saved-value, 2]; // pick_case
+        }
+        if event == "remainder" && value==saved && saved>0.0 {
+            return [2, saved, 3]; // repack_loose
+        }
+        if event == "finish" && saved==0.0 {
+            return [3, 0.0, 4]; // close_pallet
+        }
+    }
+    // loose
+    if phase == 2.0 {
+        if event == "packed" && value==saved {
+            return [3, 0.0, 4]; // close_pallet
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn pallet_break_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "count_units"; }
+    if action == 2.0 { return "pick_case"; }
+    if action == 3.0 { return "repack_loose"; }
+    if action == 4.0 { return "close_pallet"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn pallet_break_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = pallet_break_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = pallet_break_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}
