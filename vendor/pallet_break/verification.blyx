@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use pallet_break;
+
+pub fn pallet_break_verify_install() -> i64 {
+    let mut state = pallet_break_start();
+    state = pallet_break_step(state, "unpack", 11.0);
+    if (pallet_break_command(state)) != "count_units" { return 1; }
+    state = pallet_break_step(state, "case", 8.0);
+    if (pallet_break_command(state)) != "pick_case" { return 2; }
+    state = pallet_break_step(state, "remainder", 3.0);
+    if (pallet_break_command(state)) != "repack_loose" { return 3; }
+    state = pallet_break_step(state, "packed", 3.0);
+    if (pallet_break_command(state)) != "close_pallet" { return 4; }
+    if (len(pallet_break_step([], "bad", 0.0))) != 0 { return 5; }
+    if (pallet_break_command(pallet_break_step(pallet_break_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(pallet_break_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "unpack");
+    events = args_push(events, "case");
+    events = args_push(events, "remainder");
+    events = args_push(events, "packed");
+    if (pallet_break_command(pallet_break_replay(events, [11, 8, 3, 3]))) != "close_pallet" { return 8; }
+    let branch_0 = pallet_break_step([0, 0, 0], "unpack", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && pallet_break_command(branch_0) == "count_units") != true { return 9; }
+    let branch_1 = pallet_break_step([1, 1, 0], "case", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && pallet_break_command(branch_1) == "pick_case") != true { return 10; }
+    let branch_2 = pallet_break_step([1, 1, 0], "remainder", 1.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 1.0 && pallet_break_command(branch_2) == "repack_loose") != true { return 11; }
+    let branch_3 = pallet_break_step([1, 0, 0], "finish", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && pallet_break_command(branch_3) == "close_pallet") != true { return 12; }
+    let branch_4 = pallet_break_step([2, 0, 0], "packed", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && pallet_break_command(branch_4) == "close_pallet") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn pallet_break_check_name(code: i64) -> str {
+    if code == 1 { return "unpack 11.0: count_units"; }
+    if code == 2 { return "case 8.0: pick_case"; }
+    if code == 3 { return "remainder 3.0: repack_loose"; }
+    if code == 4 { return "packed 3.0: close_pallet"; }
+    if code == 5 { return "len(pallet_break_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "pallet_break_command(pallet_break_step(pallet_break_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(pallet_break_replay(args_new(), [1]))"; }
+    if code == 8 { return "pallet_break_command(pallet_break_replay(events, [11, 8, 3, 3]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && pallet_break_command(branch_0) == \"count_units\""; }
+    if code == 10 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && pallet_break_command(branch_1) == \"pick_case\""; }
+    if code == 11 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 1.0 && pallet_break_command(branch_2) == \"repack_loose\""; }
+    if code == 12 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && pallet_break_command(branch_3) == \"close_pallet\""; }
+    if code == 13 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && pallet_break_command(branch_4) == \"close_pallet\""; }
+    ""
+}
