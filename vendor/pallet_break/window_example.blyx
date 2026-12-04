@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use pallet_break;
+
+fn main() {
+    let initial = pallet_break_cursor();
+    let first = pallet_break_replay_window(initial, 0, args_push(args_new(), "unpack"), [11.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "unpack"), "case"), "remainder"), "packed");
+    let values = [11.0, 8.0, 3.0, 3.0];
+    let finished = pallet_break_replay_window(first, 0, remaining, values);
+    let repeated = pallet_break_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(pallet_break_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
